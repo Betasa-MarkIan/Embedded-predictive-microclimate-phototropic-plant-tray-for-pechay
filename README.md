@@ -8,12 +8,6 @@ At the core of its operation is a balance between responsiveness and stability i
 
 Conceptually, the project approaches environmental regulation as a signal-driven process where raw sensor observations are interpreted over time and translated into controlled physical adjustments. Directional optical comparison guides how the tray tracks brighter light or settles when illumination is balanced or dim, while historical temperature progression informs a forward-looking comfort check that triggers shading before overheating becomes sustained. Together, these behaviors turn passive plant support into a responsive, self-regulating germination environment.
 
-## Digital Signal Processing Logic
-
-### Cross-Correlation (R<sub>xy</sub>) as the Dual-Channel Light-Tracking Model
-
-In the proposed signal-processing architecture, cross-correlation between the Left and Right optical channels models spatial-temporal alignment and directional lead/lag relationships across light variations rather than treating each sensor in isolation. In the real-time execution loop, multi-lag correlation sums are streamlined into direct differential comparison (`valL - valR`) to preserve fast, deterministic loop timing while keeping R<sub>xy</sub> as the theoretical dual-sensor relationship model.
-
 ### Time-Shifted Backward Finite Difference & Persistence Filtering
 
 Temperature samples are buffered and evaluated across a discrete sample shift (`SHIFT_K = 3`) to estimate the rate of temperature change (°C/min) and extrapolate a 30-minute forecast (`projectedTempC`), paired with a consecutive-sample streak requirement (`CONSECUTIVE_COUNT_REQ = 5`) around `COMFORT_TEMP_C = 32.0°C` to filter out isolated thermal fluctuations before toggling shade state.
